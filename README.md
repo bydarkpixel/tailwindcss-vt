@@ -13,7 +13,7 @@ It is CSS and a small build-time plugin. Nothing runs in the browser.
 ## Install
 
 ```sh
-npm install github:bydarkpixel/tailwindcss-vt#v0.1.0
+npm install github:bydarkpixel/tailwindcss-vt#v0.1.1
 ```
 
 You need Tailwind CSS 4.0 or newer.
@@ -196,6 +196,10 @@ Then open `http://127.0.0.1:4175` and click a card.
 npx playwright-core install --only-shell chromium
 npm test
 ```
+
+## Help
+
+Questions and bugs: [open an issue](https://github.com/bydarkpixel/tailwindcss-vt/issues). If you want somebody to set this up for you, write to [DarkPixel](https://dark-pixel.com).
 
 ## License
 
