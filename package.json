@@ -1,6 +1,6 @@
 {
   "name": "tailwindcss-vt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "View Transitions API utilities for Tailwind CSS 4: name, class and snapshot styles, right in the markup.",
   "keywords": [
     "tailwindcss",
