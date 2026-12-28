@@ -24,6 +24,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: [22, 24]
         tailwind: ['4.0.0', '4.1', '4']
@@ -32,9 +33,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
-      - run: npm ci
+      # Without the lock file: npm fails when it changes the Tailwind version of an existing install.
       - run: >
-          npm install --no-save
+          npm install --no-save --no-package-lock
           tailwindcss@${{ matrix.tailwind }}
           @tailwindcss/cli@${{ matrix.tailwind }}
           @tailwindcss/node@${{ matrix.tailwind }}
