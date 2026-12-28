@@ -1,0 +1,280 @@
+/*
+ * View transition utilities for Tailwind CSS 4: @import 'tailwindcss-vt';
+ *
+ * `:where(:root, &)` makes a rule for a snapshot work from any element: the pseudo-elements belong to <html>,
+ * and Tailwind still emits the rule only when the class is used.
+ */
+@plugin './plugin.js';
+
+@utility vt-name-* {
+    view-transition-name: --value([*]);
+}
+
+@utility vt-name-none {
+    view-transition-name: none;
+}
+
+@utility vt-name-match-element {
+    view-transition-name: match-element;
+}
+
+@utility vt-class-* {
+    @property --tw-vt-class {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-class: --value([*]);
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+}
+
+@utility vt-class-none {
+    view-transition-class: none;
+}
+
+/* Ready effects. Elements that move are left to the browser's cross-fade when the user prefers reduced motion. */
+
+@utility vt-fade {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-fade;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    :where(:root, &)::view-transition-old(*.vt-fade) {
+        animation-name: vt-fade-out;
+    }
+
+    :where(:root, &)::view-transition-new(*.vt-fade) {
+        animation-name: vt-fade-in;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :where(:root, &)::view-transition-group(*.vt-fade) {
+            animation-name: none;
+        }
+    }
+}
+
+@utility vt-slide-left {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-slide-left;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(:root, &)::view-transition-old(*.vt-slide-left) {
+            animation-name: vt-to-left;
+        }
+        :where(:root, &)::view-transition-new(*.vt-slide-left) {
+            animation-name: vt-from-right;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :where(:root, &)::view-transition-group(*.vt-slide-left) {
+            animation-name: none;
+        }
+    }
+}
+
+@utility vt-slide-right {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-slide-right;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(:root, &)::view-transition-old(*.vt-slide-right) {
+            animation-name: vt-to-right;
+        }
+        :where(:root, &)::view-transition-new(*.vt-slide-right) {
+            animation-name: vt-from-left;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :where(:root, &)::view-transition-group(*.vt-slide-right) {
+            animation-name: none;
+        }
+    }
+}
+
+@utility vt-slide-up {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-slide-up;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(:root, &)::view-transition-old(*.vt-slide-up) {
+            animation-name: vt-to-up;
+        }
+        :where(:root, &)::view-transition-new(*.vt-slide-up) {
+            animation-name: vt-from-down;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :where(:root, &)::view-transition-group(*.vt-slide-up) {
+            animation-name: none;
+        }
+    }
+}
+
+@utility vt-slide-down {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-slide-down;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(:root, &)::view-transition-old(*.vt-slide-down) {
+            animation-name: vt-to-down;
+        }
+        :where(:root, &)::view-transition-new(*.vt-slide-down) {
+            animation-name: vt-from-up;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :where(:root, &)::view-transition-group(*.vt-slide-down) {
+            animation-name: none;
+        }
+    }
+}
+
+@utility vt-scale {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-scale;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(:root, &)::view-transition-old(*.vt-scale) {
+            animation-name: vt-scale-out;
+        }
+        :where(:root, &)::view-transition-new(*.vt-scale) {
+            animation-name: vt-scale-in;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :where(:root, &)::view-transition-group(*.vt-scale) {
+            animation-name: none;
+        }
+    }
+}
+
+@utility vt-none {
+    @property --tw-vt-effect {
+        syntax: '*';
+        inherits: false;
+    }
+    --tw-vt-effect: vt-none;
+    view-transition-class: var(--tw-vt-class,) var(--tw-vt-effect,) var(--tw-vt-duration,);
+
+    :where(:root, &)::view-transition-group(*.vt-none),
+    :where(:root, &)::view-transition-old(*.vt-none),
+    :where(:root, &)::view-transition-new(*.vt-none) {
+        animation: none;
+    }
+
+    :where(:root, &)::view-transition-old(*.vt-none) {
+        visibility: hidden;
+    }
+}
+
+@keyframes vt-fade-out {
+    50%,
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes vt-fade-in {
+    from,
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes vt-to-left {
+    to {
+        opacity: 0;
+        transform: translateX(-2rem);
+    }
+}
+
+@keyframes vt-from-left {
+    from {
+        opacity: 0;
+        transform: translateX(-2rem);
+    }
+}
+
+@keyframes vt-to-right {
+    to {
+        opacity: 0;
+        transform: translateX(2rem);
+    }
+}
+
+@keyframes vt-from-right {
+    from {
+        opacity: 0;
+        transform: translateX(2rem);
+    }
+}
+
+@keyframes vt-to-up {
+    to {
+        opacity: 0;
+        transform: translateY(-2rem);
+    }
+}
+
+@keyframes vt-from-up {
+    from {
+        opacity: 0;
+        transform: translateY(-2rem);
+    }
+}
+
+@keyframes vt-to-down {
+    to {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+}
+
+@keyframes vt-from-down {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+}
+
+@keyframes vt-scale-out {
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes vt-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}

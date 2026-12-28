@@ -1,0 +1,61 @@
+{
+  "name": "tailwindcss-vt",
+  "version": "0.1.0",
+  "description": "View Transitions API utilities for Tailwind CSS 4: name, class and snapshot styles, right in the markup.",
+  "keywords": [
+    "tailwindcss",
+    "tailwindcss-plugin",
+    "view-transitions",
+    "view-transition-name",
+    "inertia",
+    "livewire",
+    "css"
+  ],
+  "license": "MIT",
+  "author": "DarkPixel (https://dark-pixel.com)",
+  "homepage": "https://github.com/bydarkpixel/tailwindcss-vt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bydarkpixel/tailwindcss-vt.git"
+  },
+  "bugs": "https://github.com/bydarkpixel/tailwindcss-vt/issues",
+  "type": "module",
+  "style": "./index.css",
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
+    "./navigation.css": {
+      "style": "./navigation.css",
+      "default": "./navigation.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.css",
+    "navigation.css",
+    "plugin.js"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
+    "demo": "node demo/server.js"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "lightningcss": "^1.33.0",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

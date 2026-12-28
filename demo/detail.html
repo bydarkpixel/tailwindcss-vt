@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{{name}}</title>
+    <link rel="stylesheet" href="/app.css" />
+    <body class="bg-slate-50 p-8 text-slate-900">
+        <!-- The card and the header have different aspect ratios: both snapshots fill the moving box and are clipped. -->
+        <main
+            class="vt-image-pair-[*.cover]:overflow-clip vt-image-pair-[*.cover]:rounded-2xl vt-old-[*.cover]:h-full vt-old-[*.cover]:object-cover vt-new-[*.cover]:h-full vt-new-[*.cover]:object-cover mx-auto max-w-2xl"
+            style="--cover: cover-{{id}}; --title: title-{{id}}"
+        >
+            <a href="/" class="mb-4 inline-block text-slate-500">&larr; All places</a>
+            <div
+                class="vt-name-(--cover) vt-class-[cover] vt-duration-500 h-64 rounded-3xl bg-linear-to-br {{color}}"
+            ></div>
+            <h1 class="vt-name-(--title) vt-duration-500 mt-4 inline-block text-4xl font-bold">{{name}}</h1>
+            <p class="vt-name-[details] vt-slide-up vt-duration-500 mt-4 text-slate-600">
+                A quiet place to walk for an afternoon. The path starts at the car park and follows the water.
+            </p>
+        </main>
+    </body>
+</html>

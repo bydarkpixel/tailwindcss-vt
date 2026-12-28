@@ -1,0 +1,7 @@
+/*
+ * Opt in to transitions between two documents of the same origin. Both pages must load this rule.
+ * Not needed for Inertia, Livewire or document.startViewTransition().
+ */
+@view-transition {
+    navigation: auto;
+}
