@@ -128,6 +128,14 @@ In the brackets you can write a name, a class as `*.card`, or you leave the brac
 
 **A variant is global.** You may write it on any element, and it styles that name on the whole site, also when this element is not on the page.
 
+For the same reason a variant cannot look at the element. Media queries work: `md:vt-old-[hero]:…`, `motion-reduce:vt-old-[hero]:…`. Conditions such as `hover:`, `data-[…]:`, `group-…:` or a `dark:` that depends on a class are ignored, and the style is always on. For a dark mode with a class, write the rule in your CSS:
+
+```css
+.dark::view-transition-old(hero) {
+    animation-duration: 500ms;
+}
+```
+
 ### Pictures that change their shape
 
 If the two states have different aspect ratios, the snapshots stick out of the moving box. Give the elements `vt-class-[cover]` and add this once:
