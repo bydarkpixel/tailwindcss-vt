@@ -13,7 +13,7 @@ It is CSS and a small build-time plugin. Nothing runs in the browser.
 ## Install
 
 ```sh
-npm install github:bydarkpixel/tailwindcss-vt#v0.1.1
+npm install tailwindcss-vt
 ```
 
 You need Tailwind CSS 4.0 or newer.
